@@ -1,13 +1,12 @@
 import { axiosPublicInstance } from '.'
 
-const loginUser = () => {
+const loginUser = (email: string, password: string) => {
   return axiosPublicInstance.post('/api/auth/login', {
-    email: 'test@user.com',
-    password: '1234567890'
+    email: email,
+    password: password
   })
 }
 
-
 export const authService = {
-  loginUser,
+  loginUser
 }
