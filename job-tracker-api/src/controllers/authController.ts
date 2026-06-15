@@ -65,8 +65,7 @@ export const login = async (req: Request, res: Response) => {
       return res.status(401).json({ error: 'Invalid Credentials' })
     }
 
-    const isValidPassword = comparePasswords(password, user.password)
-
+    const isValidPassword = await comparePasswords(password, user.password)
     if (!isValidPassword) {
       return res.status(401).json({ error: 'Invalid Credentials' })
     }
@@ -84,7 +83,7 @@ export const login = async (req: Request, res: Response) => {
         id: user.id,
         email: user.email,
         firstName: user.firstName,
-      }
+      },
     })
   } catch (e) {
     console.error('Login error', e)
