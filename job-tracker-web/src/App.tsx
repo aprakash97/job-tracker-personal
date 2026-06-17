@@ -1,20 +1,10 @@
-import './App.css'
-import { useAuthStore } from './store/auth'
+import AppRoutes from './routes'
 
 function App() {
-  const { token, loginUser } = useAuthStore()
-
   return (
-    <>
-      <section id="center">
-        <button type="button" className="counter" onClick={() => loginUser()}>
-          Click Me 
-        </button>
-        <p>User Token is {token ? token : 'null'}</p>
-      </section>
-
-      <section id="spacer"></section>
-    </>
+    <div className="flex justify-center h-screen">
+      <AppRoutes />
+    </div>
   )
 }
 
