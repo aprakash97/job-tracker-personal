@@ -2,7 +2,6 @@ import axios from 'axios'
 import { APP_CONFIGS } from '../utilities/constants/config.constant'
 
 axios.defaults.baseURL = APP_CONFIGS.APP_BASE
-console.log('test', APP_CONFIGS.APP_BASE, import.meta.env)
 export const axiosPublicInstance = axios.create()
 
 export const axiosPrivateInstance = axios.create()

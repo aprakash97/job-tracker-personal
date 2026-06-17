@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Button } from '../../../@/components/ui/button'
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
@@ -15,7 +14,7 @@ import { useForm, type SubmitHandler } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useAuthStore } from '../../store/auth.ts'
-import { redirect } from 'react-router'
+import { useNavigate } from 'react-router'
 
 const schema = z.object({
   email: z.email(),
@@ -24,10 +23,11 @@ const schema = z.object({
 
 type FormFields = z.infer<typeof schema>
 
-export function Login() {
+const Login = () => {
   const [showPassword, setShowPassword] = useState<boolean>(false)
 
   const loginState = useAuthStore()
+  const navigate = useNavigate()
 
   const {
     register,
@@ -39,14 +39,14 @@ export function Login() {
   })
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
-    try {
-      loginState.loginUser(data.email, data.password)
-      redirect('/home')
-    } catch (e) {
-      console.error('Form submission error', e)
+    const result = await loginState.loginUser(data.email, data.password)
+
+    if (!result.ok) {
       setError('root', {
-        message: 'This email is already taken'
+        message: result.message
       })
+    } else {
+      navigate('/home')
     }
   }
 
@@ -57,9 +57,6 @@ export function Login() {
         <CardDescription>
           Enter your email below to login to your account
         </CardDescription>
-        <CardAction>
-          <Button variant="link">Sign Up</Button>
-        </CardAction>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -124,3 +121,5 @@ export function Login() {
     </Card>
   )
 }
+
+export default Login

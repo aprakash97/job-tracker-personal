@@ -42,7 +42,6 @@ export const register = async (
       token,
     })
   } catch (e) {
-    console.error('Registration error', e)
     const dbError = e as DatabaseError
     if ((dbError.code = '23502')) {
       res.status(409).json({

@@ -1,22 +1,9 @@
-import { useEffect } from 'react'
-import { Login } from './pages/Login/Login'
-// import { useAuthStore } from './store/auth'
-import { Spinner } from '../@/components/ui/spinner'
+import AppRoutes from './routes'
 
 function App() {
-  // const { token, loginUser } = useAuthStore()
-  useEffect(() => {
-    const initAuth = async () => {
-      const token = localStorage.getItem('loggedInUser')
-
-      if (!token) return <Spinner className="size-8" strokeWidth={2} />
-    }
-
-    initAuth()
-  }, [])
   return (
     <div className="flex justify-center h-screen">
-      <Login />
+      <AppRoutes />
     </div>
   )
 }

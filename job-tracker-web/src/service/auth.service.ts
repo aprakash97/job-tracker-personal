@@ -7,6 +7,21 @@ const loginUser = (email: string, password: string) => {
   })
 }
 
+const signUpUser = (
+  firstName: string,
+  lastName: string,
+  email: string,
+  password: string
+) => {
+  return axiosPublicInstance.post('/api/auth/register', {
+    firstName,
+    lastName,
+    email,
+    password
+  })
+}
+
 export const authService = {
-  loginUser
+  loginUser,
+  signUpUser
 }

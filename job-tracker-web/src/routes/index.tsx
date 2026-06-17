@@ -1,21 +1,18 @@
-import Dashboard from '@/pages/Dashboard/Dashboard'
-import { Login } from '@/pages/Login/Login'
+import Dashboard from '../pages/Dashboard/Dashboard'
 import { Route, Routes } from 'react-router'
 import { PrivateRoute } from './PrivateRoute'
+import Profile from '../pages/Profile/Profile'
+import Authentication from '../pages/Auth/Authentication'
 
 const AppRoutes = () => {
   return (
     <Routes>
-      <Route index element={<Login />} />
+      <Route index element={<Authentication />} />
 
-      <Route
-        path="/home"
-        element={
-          <PrivateRoute>
-            <Dashboard />
-          </PrivateRoute>
-        }
-      />
+      <Route element={<PrivateRoute />}>
+        <Route path="/home" element={<Dashboard />} />
+        <Route path="/profile" element={<Profile />} />
+      </Route>
     </Routes>
   )
 }

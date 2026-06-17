@@ -1,7 +1,7 @@
-import { Navigate } from "react-router"
+import { Navigate, Outlet } from 'react-router'
 
-export function PrivateRoute({ children }: { children: React.ReactNode }) {
-  const token = localStorage.getItem('token')
+export function PrivateRoute() {
+  const token = localStorage.getItem('loggedInUser')
 
-  return token ? children : <Navigate to="/" replace />
+  return token ? <Outlet /> : <Navigate to="/" />
 }
